@@ -1,0 +1,69 @@
+{
+  "workflow_name": "Knowledge Search Assistant",
+  "description": "Searches uploaded PDF documents to answer user queries with citations and source references",
+  "version": "1.0.0",
+  "created_at": "2026-01-07T00:00:00Z",
+  "nodes": [
+    {
+      "id": "user_query_input",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input",
+      "position": {
+        "x": 100,
+        "y": 100
+      }
+    },
+    {
+      "id": "knowledge_search_agent",
+      "type": "Agent",
+      "label": "Knowledge Search Agent",
+      "nodeCategory": "agent",
+      "agent_id": "695e181c52ab53b7bf377c46",
+      "position": {
+        "x": 400,
+        "y": 100
+      }
+    },
+    {
+      "id": "search_response_output",
+      "type": "Output",
+      "label": "Search Response",
+      "nodeCategory": "end",
+      "position": {
+        "x": 700,
+        "y": 100
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user_query_input",
+      "target": "knowledge_search_agent"
+    },
+    {
+      "source": "knowledge_search_agent",
+      "target": "search_response_output"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "695e181c52ab53b7bf377c46",
+      "name": "Knowledge Search Agent",
+      "type": "single",
+      "description": "Searches uploaded PDF documents to answer user queries accurately, retrieves relevant passages, generates comprehensive responses with source citations and page references, maintains conversational context for follow-up questions",
+      "agent_role": "Knowledge Search Specialist",
+      "agent_goal": "Answer user questions by searching through PDF documents with accurate citations and source references",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "knowledge_base": {
+        "rag_id": "695e1816299cd9b5444f1ae6",
+        "rag_name": "pdfdocumentsknowledgebases3f9",
+        "collection_name": "pdfdocumentsknowledgebases3f9",
+        "description": "Vector database for user-uploaded PDF documents containing search context and citation information"
+      }
+    }
+  ]
+}
